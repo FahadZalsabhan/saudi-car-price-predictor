@@ -1,0 +1,27 @@
+# Virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Runtime logs & local environment secrets
+logs/
+artifacts/
+.env
+
+# Legacy model artifacts (active model is models/car_price_model.joblib)
+models/*.pkl
+
+# Local-only archives, slides, and scratch files (kept off GitHub)
+*.zip
+*.pptx
+Week4_CarPrice_Share/
+carprice-app/
+presentation_split.txt
+01_data_understanding_and_cleaning.ipynb
+UsedCarsSA_Cleaned_EDA.csv
+
+# OS junk
+.DS_Store
+Thumbs.db

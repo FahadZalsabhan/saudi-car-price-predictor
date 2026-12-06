@@ -1,0 +1,30 @@
+[project]
+name = "saudi-car-price-predictor"
+version = "1.0.0"
+description = "End-to-end ML web service predicting Saudi Arabia used car prices (SAR) with Polynomial Regression, FastAPI, and Gradio."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "FahadZalsabhan" }]
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi>=0.115.0",
+    "gradio>=5.0.0",
+    "joblib>=1.4.0",
+    "matplotlib>=3.9.0",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "pydantic>=2.10.0",
+    "scikit-learn>=1.5.0",
+    "seaborn>=0.13.0",
+    "uvicorn>=0.32.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.0",
+    "ipykernel>=6.29.0",
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
