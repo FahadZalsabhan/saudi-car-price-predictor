@@ -1,0 +1,749 @@
+{
+  "model_id": "saudi-used-cars-polynomial-deg2-v1",
+  "model_name": "Polynomial Regression",
+  "best_model_name": "Polynomial Regression (degree=2, clipped >= 5,000 SAR)",
+  "version": "1.0.0",
+  "polynomial_degree": 2,
+  "minimum_price": 5000.0,
+  "currency": "SAR",
+  "trained_at_utc": "2026-12-05T20:14:00+00:00",
+  "dataset": "UsedCarsSA_Clean_EN.csv",
+  "rows_after_cleaning": 5079,
+  "test_size": 0.2,
+  "random_state": 42,
+  "features": [
+    "Make",
+    "Type",
+    "Year",
+    "Origin",
+    "Color",
+    "Options",
+    "Engine_Size",
+    "Fuel_Type",
+    "Gear_Type",
+    "Mileage",
+    "Region"
+  ],
+  "numerical_features": [
+    "Year",
+    "Engine_Size",
+    "Mileage"
+  ],
+  "categorical_features": [
+    "Make",
+    "Type",
+    "Origin",
+    "Color",
+    "Options",
+    "Fuel_Type",
+    "Gear_Type",
+    "Region"
+  ],
+  "target": "Price",
+  "clipping_diagnostics": {
+    "raw_negative_predictions_on_test": 37,
+    "raw_predictions_below_min_on_test": 49
+  },
+  "metrics": {
+    "MAE": 18566.28,
+    "MSE": 1105472779.22,
+    "RMSE": 33248.65,
+    "R2": 0.8,
+    "Adjusted_R2": 0.7978,
+    "Train_R2": 0.8429
+  },
+  "model_comparison": [
+    {
+      "Model": "Final Model (Poly deg=2, Clipped)",
+      "MAE": 18566.28,
+      "MSE": 1105472779.22,
+      "RMSE": 33248.65,
+      "R2": 0.8,
+      "Adjusted_R2": 0.7978,
+      "Train_R2": 0.8429
+    },
+    {
+      "Model": "Polynomial Regression (deg=2, raw)",
+      "MAE": 19483.25,
+      "MSE": 1158637812.46,
+      "RMSE": 34038.77,
+      "R2": 0.7904,
+      "Adjusted_R2": 0.7881,
+      "Train_R2": 0.8362
+    },
+    {
+      "Model": "Ridge (alpha=1.0)",
+      "MAE": 21275.25,
+      "MSE": 1424159362.37,
+      "RMSE": 37738.04,
+      "R2": 0.7423,
+      "Adjusted_R2": 0.7395,
+      "Train_R2": 0.7706
+    },
+    {
+      "Model": "Lasso (alpha=1.0)",
+      "MAE": 21280.82,
+      "MSE": 1497529141.04,
+      "RMSE": 38697.92,
+      "R2": 0.729,
+      "Adjusted_R2": 0.7261,
+      "Train_R2": 0.783
+    },
+    {
+      "Model": "Linear Regression",
+      "MAE": 21475.54,
+      "MSE": 1511410678.19,
+      "RMSE": 38876.87,
+      "R2": 0.7265,
+      "Adjusted_R2": 0.7235,
+      "Train_R2": 0.7834
+    },
+    {
+      "Model": "ElasticNet (alpha=1.0)",
+      "MAE": 33766.56,
+      "MSE": 3141704714.64,
+      "RMSE": 56050.91,
+      "R2": 0.4316,
+      "Adjusted_R2": 0.4253,
+      "Train_R2": 0.3629
+    },
+    {
+      "Model": "Mean Baseline",
+      "MAE": 49387.26,
+      "MSE": 5538536076.95,
+      "RMSE": 74421.34,
+      "R2": -0.0021,
+      "Adjusted_R2": -0.0131,
+      "Train_R2": 0.0
+    }
+  ],
+  "degree_validation_sweep": [
+    {
+      "degree": 1,
+      "train_r2": 0.7836,
+      "val_r2": 0.6616,
+      "val_mae": 22588.21,
+      "val_rmse": 40518.08
+    },
+    {
+      "degree": 2,
+      "train_r2": 0.836,
+      "val_r2": 0.7496,
+      "val_mae": 20291.93,
+      "val_rmse": 34854.87
+    },
+    {
+      "degree": 3,
+      "train_r2": 0.8417,
+      "val_r2": 0.7635,
+      "val_mae": 19902.0,
+      "val_rmse": 33870.18
+    },
+    {
+      "degree": 4,
+      "train_r2": 0.844,
+      "val_r2": 0.7646,
+      "val_mae": 19754.56,
+      "val_rmse": 33790.44
+    },
+    {
+      "degree": 5,
+      "train_r2": 0.8455,
+      "val_r2": 0.752,
+      "val_mae": 19974.41,
+      "val_rmse": 34685.96
+    }
+  ],
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "options": {
+    "makes": [
+      "Aston Martin",
+      "Audi",
+      "BMW",
+      "BYD",
+      "Bentley",
+      "Cadillac",
+      "Changan",
+      "Chery",
+      "Chevrolet",
+      "Chrysler",
+      "Classic",
+      "Daihatsu",
+      "Dodge",
+      "FAW",
+      "Ferrari",
+      "Fiat",
+      "Ford",
+      "Foton",
+      "GAC",
+      "GMC",
+      "Geely",
+      "Genesis",
+      "Great Wall",
+      "HAVAL",
+      "Honda",
+      "Hummer",
+      "Hyundai",
+      "INFINITI",
+      "Isuzu",
+      "Iveco",
+      "Jaguar",
+      "Jeep",
+      "Kia",
+      "Land Rover",
+      "Lexus",
+      "Lifan",
+      "Lincoln",
+      "MG",
+      "MINI",
+      "Maserati",
+      "Mazda",
+      "Mercedes",
+      "Mercury",
+      "Mitsubishi",
+      "Nissan",
+      "Other",
+      "Peugeot",
+      "Porsche",
+      "Renault",
+      "Rolls-Royce",
+      "Subaru",
+      "Suzuki",
+      "Toyota",
+      "Victory Auto",
+      "Volkswagen",
+      "Zhengzhou",
+      "Škoda"
+    ],
+    "make_to_types": {
+      "Aston Martin": [
+        "DB9",
+        "Vanquish"
+      ],
+      "Audi": [
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "Q5",
+        "Q7",
+        "S5"
+      ],
+      "BMW": [
+        "The 3",
+        "The 4",
+        "The 5",
+        "The 6",
+        "The 7",
+        "The M",
+        "X",
+        "Z"
+      ],
+      "BYD": [
+        "F3"
+      ],
+      "Bentley": [
+        "Arnage",
+        "Bentayga",
+        "Flying Spur"
+      ],
+      "Cadillac": [
+        "ATS",
+        "CT-S",
+        "CT4",
+        "CT5",
+        "CT6",
+        "Escalade",
+        "Fleetwood",
+        "Other",
+        "XT5"
+      ],
+      "Changan": [
+        "CS35",
+        "CS35 Plus",
+        "CS75",
+        "CS85",
+        "CS95",
+        "Eado",
+        "Seven"
+      ],
+      "Chery": [
+        "Tiggo"
+      ],
+      "Chevrolet": [
+        "Abeka",
+        "Aveo",
+        "Blazer",
+        "Camaro",
+        "Caprice",
+        "Colorado",
+        "Cruze",
+        "Impala",
+        "Kaptiva",
+        "Lumina",
+        "Malibu",
+        "Optra",
+        "Pick up",
+        "Silverado",
+        "Spark",
+        "Suburban",
+        "Tahoe",
+        "Traverse"
+      ],
+      "Chrysler": [
+        "300",
+        "C200",
+        "C300",
+        "S300"
+      ],
+      "Classic": [
+        "Mini Cooper"
+      ],
+      "Daihatsu": [
+        "Delta",
+        "Gran Max",
+        "Terios Ground"
+      ],
+      "Dodge": [
+        "Challenger",
+        "Charger",
+        "Durango",
+        "Nitro"
+      ],
+      "FAW": [
+        "B50",
+        "T77",
+        "X40"
+      ],
+      "Ferrari": [
+        "GTB 599 Fiorano"
+      ],
+      "Fiat": [
+        "500",
+        "Doblo"
+      ],
+      "Ford": [
+        "Echo Sport",
+        "Edge",
+        "Expedition",
+        "Explorer",
+        "F150",
+        "Flex",
+        "Focus",
+        "Fusion",
+        "Marquis",
+        "Mustang",
+        "Other",
+        "Ranger",
+        "Taurus",
+        "Van",
+        "Vego",
+        "Victoria"
+      ],
+      "Foton": [
+        "Mini Van",
+        "Suvana"
+      ],
+      "GAC": [
+        "GS3",
+        "GS8"
+      ],
+      "GMC": [
+        "Acadia",
+        "Envoy",
+        "Safari",
+        "Savana",
+        "Sierra",
+        "Suburban",
+        "Terrain",
+        "Yukon"
+      ],
+      "Geely": [
+        "Azkarra",
+        "Coolray",
+        "EC7",
+        "EC8",
+        "Emgrand",
+        "GC7",
+        "GS",
+        "Other",
+        "X7"
+      ],
+      "Genesis": [
+        "Coupe",
+        "G70",
+        "G80",
+        "Platinum",
+        "Prestige",
+        "Royal"
+      ],
+      "Great Wall": [
+        "Power"
+      ],
+      "HAVAL": [
+        "H2",
+        "H6"
+      ],
+      "Honda": [
+        "Accord",
+        "CRV",
+        "City",
+        "Civic",
+        "Crosstour",
+        "HRV",
+        "Odyssey",
+        "Other",
+        "Pilot"
+      ],
+      "Hummer": [
+        "H3"
+      ],
+      "Hyundai": [
+        "Accent",
+        "Avante",
+        "Azera",
+        "Bus County",
+        "Coupe",
+        "Creta",
+        "Elantra",
+        "Genesis",
+        "H1",
+        "Kona",
+        "Other",
+        "Senta fe",
+        "Sonata",
+        "Tucson",
+        "Veloster",
+        "Veracruz",
+        "i40"
+      ],
+      "INFINITI": [
+        "FX",
+        "M",
+        "Q",
+        "QX"
+      ],
+      "Isuzu": [
+        "D-MAX",
+        "Dyna"
+      ],
+      "Iveco": [
+        "Daily"
+      ],
+      "Jaguar": [
+        "F Type",
+        "F-Pace",
+        "XF",
+        "XJ"
+      ],
+      "Jeep": [
+        "Cherokee",
+        "Compass",
+        "Grand Cherokee",
+        "Liberty",
+        "Patriot",
+        "Wrangler"
+      ],
+      "Kia": [
+        "Cadenza",
+        "Carens",
+        "Carenz",
+        "Carnival",
+        "Cerato",
+        "Cores",
+        "K5",
+        "Mohave",
+        "Opirus",
+        "Optima",
+        "Pegas",
+        "Picanto",
+        "Rio",
+        "Sedona",
+        "Seltos",
+        "Sorento",
+        "Soul",
+        "Sportage",
+        "Stinger"
+      ],
+      "Land Rover": [
+        "Defender",
+        "Discovery",
+        "Range Rover"
+      ],
+      "Lexus": [
+        "ES",
+        "GS",
+        "GX",
+        "IS",
+        "LS",
+        "LX",
+        "NX",
+        "RC",
+        "RX",
+        "UX"
+      ],
+      "Lifan": [
+        "LF X60"
+      ],
+      "Lincoln": [
+        "MKX",
+        "MKZ",
+        "Navigator"
+      ],
+      "MG": [
+        "360",
+        "5",
+        "6",
+        "GS",
+        "HS",
+        "RX5",
+        "RX8",
+        "ZS"
+      ],
+      "MINI": [
+        "Copper",
+        "Countryman"
+      ],
+      "Maserati": [
+        "Gamble",
+        "Levante",
+        "Quattroporte"
+      ],
+      "Mazda": [
+        "2",
+        "3",
+        "6",
+        "CX3",
+        "CX5",
+        "CX7",
+        "CX9"
+      ],
+      "Mercedes": [
+        "A",
+        "C",
+        "CL",
+        "CLA",
+        "CLS",
+        "E",
+        "G",
+        "GL",
+        "GLC",
+        "GLE",
+        "ML",
+        "POS24",
+        "S",
+        "SEL",
+        "SL",
+        "Viano"
+      ],
+      "Mercury": [
+        "Grand Marquis",
+        "Montero2"
+      ],
+      "Mitsubishi": [
+        "ASX",
+        "Attrage",
+        "Galant",
+        "L200",
+        "L300",
+        "Lancer",
+        "Montero",
+        "Outlander",
+        "Pajero"
+      ],
+      "Nissan": [
+        "Altima",
+        "Armada",
+        "Bus Urvan",
+        "Datsun",
+        "Juke",
+        "KICKS",
+        "Land Cruiser Pickup",
+        "Maxima",
+        "Navara",
+        "Pathfinder",
+        "Patrol",
+        "Sentra",
+        "Sunny",
+        "Sylvian Bus",
+        "VTC",
+        "X-Terra",
+        "X-Trail"
+      ],
+      "Other": [
+        "Other"
+      ],
+      "Peugeot": [
+        "3008",
+        "301",
+        "307",
+        "5008",
+        "Boxer",
+        "Partner"
+      ],
+      "Porsche": [
+        "911",
+        "Cayenne",
+        "Cayenne S",
+        "Cayenne Turbo",
+        "Cayenne Turbo GTS",
+        "Cayman",
+        "Macan",
+        "Other",
+        "Panamera"
+      ],
+      "Renault": [
+        "Capture",
+        "Dokker",
+        "Duster",
+        "Fluence",
+        "Koleos",
+        "Megane",
+        "Safrane",
+        "Symbol",
+        "Talisman"
+      ],
+      "Rolls-Royce": [
+        "Camargue",
+        "Ghost"
+      ],
+      "Subaru": [
+        "Forester"
+      ],
+      "Suzuki": [
+        "APV",
+        "D'max",
+        "Dzire",
+        "Ertiga",
+        "Grand Vitara",
+        "Jimny",
+        "Vitara"
+      ],
+      "Toyota": [
+        "Aurion",
+        "Avalon",
+        "Avanza",
+        "C-HR",
+        "Camry",
+        "Ciocca",
+        "Coaster",
+        "Corolla",
+        "Cressida",
+        "Echo",
+        "FJ",
+        "Furniture",
+        "Hiace",
+        "Hilux",
+        "Innova",
+        "Land Cruiser",
+        "Land Cruiser 70",
+        "Land Cruiser Pickup",
+        "Prado",
+        "Previa",
+        "Prius",
+        "Rav4",
+        "Rush",
+        "Yaris"
+      ],
+      "Victory Auto": [
+        "Van R"
+      ],
+      "Volkswagen": [
+        "Beetle",
+        "CC",
+        "Golf",
+        "Jetta",
+        "Passat",
+        "Tiguan",
+        "Touareg"
+      ],
+      "Zhengzhou": [
+        "Pick up"
+      ],
+      "Škoda": [
+        "Fabia",
+        "Superb"
+      ]
+    },
+    "origins": [
+      "Gulf Arabic",
+      "Other",
+      "Saudi",
+      "Unknown"
+    ],
+    "colors": [
+      "Another Color",
+      "Black",
+      "Blue",
+      "Bronze",
+      "Brown",
+      "Golden",
+      "Green",
+      "Grey",
+      "Navy",
+      "Oily",
+      "Orange",
+      "Red",
+      "Silver",
+      "White",
+      "Yellow"
+    ],
+    "car_options": [
+      "Standard",
+      "Semi Full",
+      "Full"
+    ],
+    "fuel_types": [
+      "Diesel",
+      "Gas",
+      "Hybrid"
+    ],
+    "gear_types": [
+      "Automatic",
+      "Manual"
+    ],
+    "regions": [
+      "Abha",
+      "Al-Ahsa",
+      "Al-Baha",
+      "Al-Jouf",
+      "Al-Medina",
+      "Al-Namas",
+      "Arar",
+      "Aseer",
+      "Besha",
+      "Dammam",
+      "Hafar Al-Batin",
+      "Hail",
+      "Jazan",
+      "Jeddah",
+      "Jubail",
+      "Khobar",
+      "Makkah",
+      "Najran",
+      "Qassim",
+      "Qurayyat",
+      "Riyadh",
+      "Sabya",
+      "Sakaka",
+      "Tabouk",
+      "Taef",
+      "Wadi Dawasir",
+      "Yanbu"
+    ],
+    "year_min": 1964,
+    "year_max": 2021,
+    "engine_min": 1.0,
+    "engine_max": 9.0,
+    "mileage_min": 0,
+    "mileage_max": 1000000
+  }
+}
